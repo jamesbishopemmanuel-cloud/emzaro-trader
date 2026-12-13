@@ -90,6 +90,54 @@ def analyze_with_gemini(items):
             "confidence": confidence, "reason": reason}
 
 
+
+def analyze_crypto_with_gemini(crypto):
+    """Create educational Bitcoin commentary from supplied daily candles."""
+    if not GEMINI_KEY:
+        return {"status":"unconfigured","summary":"Add GEMINI_API_KEY to GitHub Actions secrets to enable AI commentary."}
+    compact={"symbol":crypto["symbol"],"latest":crypto["latest"],"recent_closes":[v["close"] for v in crypto["values"][:20]],"indicators":crypto.get("indicators",{})}
+    prompt=("You are EMZARO's educational market scanner. Review the supplied Bitcoin daily OHLC data and calculated indicators only. "
+            "Do not invent prices, news, events, or certainty. Explain trend, momentum, key caution, and a learning-only outlook. "
+            "Do not instruct the user to place real trades. Return ONLY JSON with keys trend (Bullish/Bearish/Sideways/Unclear), "
+            "summary (max 500 characters), support (max 100 characters), resistance (max 100 characters), risk (max 180 characters), "
+            "and signal (BUY/SELL/HOLD as a virtual educational signal). Prefer HOLD if evidence is weak. DATA: "+json.dumps(compact))
+    body=json.dumps({"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"temperature":0.1,"responseMimeType":"application/json"}}).encode()
+    url="https://generativelanguage.googleapis.com/v1beta/models/"+GEMINI_MODEL+":generateContent?key="+urllib.parse.quote(GEMINI_KEY)
+    request=urllib.request.Request(url,data=body,headers={"Content-Type":"application/json","User-Agent":"EMZARO-Trader/1.0"})
+    try:
+        with urllib.request.urlopen(request,timeout=35) as response: payload=json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        try: detail=json.loads(exc.read().decode("utf-8")).get("error",{}).get("message","Provider error")
+        except Exception: detail="Provider returned an unreadable error"
+        return {"status":"error","summary":"Gemini scan unavailable: HTTP "+str(exc.code)+" — "+detail[:220]}
+    try: result=json.loads(payload["candidates"][0]["content"]["parts"][0]["text"])
+    except (KeyError,IndexError,TypeError,ValueError): return {"status":"error","summary":"Gemini returned an unreadable scan. Try again after the next market update."}
+    trend=str(result.get("trend","Unclear")).title()
+    signal=str(result.get("signal","HOLD")).upper()
+    if trend not in {"Bullish","Bearish","Sideways","Unclear"}: trend="Unclear"
+    if signal not in {"BUY","SELL","HOLD"}: signal="HOLD"
+    return {"status":"ok","trend":trend,"signal":signal,"summary":str(result.get("summary",""))[:500],
+            "support":str(result.get("support","Not established"))[:100],"resistance":str(result.get("resistance","Not established"))[:100],
+            "risk":str(result.get("risk","Market data can be volatile."))[:180]}
+
+
+def build_crypto_scan():
+    item=fetch("BTC/USD")
+    closes=[float(v["close"]) for v in item["values"] if v.get("close")]
+    if len(closes)<20: raise RuntimeError("Bitcoin feed returned fewer than 20 daily candles.")
+    sma20=sum(closes[:20])/20
+    changes=[closes[i]-closes[i+1] for i in range(14)]
+    gains=sum(max(x,0) for x in changes)/14
+    losses=sum(max(-x,0) for x in changes)/14
+    rsi=100 if losses==0 else 100-(100/(1+gains/losses))
+    latest=float(closes[0]); previous=float(closes[1])
+    item["indicators"]={"sma20":round(sma20,2),"rsi14":round(rsi,2),
+        "daily_change_pct":round(((latest/previous)-1)*100,3) if previous else 0,
+        "trend_vs_sma20":"Above SMA20" if latest>sma20 else "Below SMA20"}
+    return {"symbol":"BTC/USD","latest":item["latest"],"values":item["values"],
+        "indicators":item["indicators"],"ai_analysis":analyze_crypto_with_gemini(item)}
+
+
 def main():
     result = {
         "provider": "Twelve Data",
@@ -106,13 +154,17 @@ def main():
             except Exception as exc:
                 result["errors"].append({"symbol": symbol, "message": str(exc)})
         if not result["items"]:
-            result["message"] = "Twelve Data did not return market data. Check API key, plan limits and supported symbols."
+            result["message"] = "Twelve Data did not return FX market data. Check API key, plan limits and supported symbols."
         else:
             try:
                 result["ai_analysis"] = analyze_with_gemini(result["items"])
             except Exception as exc:
                 result["ai_analysis"] = {"status": "error", "action": "HOLD", "symbol": "EUR/USD",
                                          "confidence": 0, "reason": "Gemini analysis unavailable: " + str(exc)[:180]}
+        try:
+            result["crypto_scan"] = build_crypto_scan()
+        except Exception as exc:
+            result["crypto_scan"] = {"status":"error","symbol":"BTC/USD","ai_analysis":{"status":"error","summary":"Bitcoin scan unavailable: "+str(exc)[:220]}}
     OUT.write_text(json.dumps(result, indent=2), encoding="utf-8")
     print("Wrote market-data.json with", len(result["items"]), "successful symbols")
     if result["errors"]:
