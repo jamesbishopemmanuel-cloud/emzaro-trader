@@ -134,12 +134,39 @@ td{color:#dedede}
 .footer{padding-bottom:12px}
 @media(max-width:850px){.wrap{padding:82px 16px 80px}.top.chat-top{padding:10px 12px}.grid{grid-template-columns:repeat(2,1fr)}.grid>.card:nth-child(2){border-right:0}.grid>.card:nth-child(-n+2){border-bottom:1px solid #303030}.main{grid-template-columns:1fr}}
 @media(max-width:480px){.wrap{padding:78px 12px 72px}.top.chat-top{height:60px;grid-template-columns:40px 1fr auto;padding:8px 10px}.chat-brand{font-size:15px}.top-actions{gap:2px}.top-actions .status{display:none}.top-actions .icon-btn{width:34px;height:36px}.hero h1{font-size:31px}.hero{padding-top:12px}.grid{margin:14px 0}.grid>.card{padding:13px}.metric{font-size:22px}.card{padding:15px}.market-grid{grid-template-columns:1fr 1fr}.chart-wrap{height:220px}.fx-stats{grid-template-columns:repeat(2,1fr)}.fx-layout{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.ai-account{gap:10px}.section-head{align-items:flex-start;flex-wrap:wrap}}
+
+.emzaro-chat{margin:0 0 16px!important;padding:20px}
+.chat-messages{display:flex;flex-direction:column;gap:12px;min-height:150px;max-height:430px;overflow:auto;padding:8px 2px 16px}
+.chat-bubble{max-width:92%;padding:13px 15px;border-radius:16px;font-size:13px;line-height:1.65;white-space:normal}
+.chat-bubble p{margin:6px 0 0}
+.chat-bubble.assistant{align-self:flex-start;background:#202020;border:1px solid #353535;color:#eee}
+.chat-bubble.user{align-self:flex-end;background:#303030;color:#fff;border:1px solid #414141}
+.chat-bubble strong{font-size:10px;letter-spacing:.08em;color:#aaa}
+.chat-bubble .scan-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.chat-bubble .scan-cell{padding:9px;border-radius:10px;background:#171717;border:1px solid #363636}
+.chat-bubble .scan-cell small{display:block;color:#999;font-size:10px}
+.chat-bubble .scan-cell b{display:block;margin-top:3px;font-size:13px}
+.chat-compose{display:flex;gap:9px;align-items:center;padding:8px 9px 8px 16px;background:#252525;border:1px solid #414141;border-radius:999px}
+.chat-compose input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:14px}
+.chat-compose input::placeholder{color:#999}
+.chat-send{width:38px;height:38px;border:0;border-radius:50%;background:#f4f4f5;color:#171717;font-size:22px;font-weight:800;cursor:pointer}
+.chat-send:disabled{opacity:.5}
+.chat-suggestions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chat-suggestions button{border:1px solid #3b3b3b;border-radius:999px;background:#1d1d1d;color:#ccc;padding:7px 11px;font-size:11px;cursor:pointer}
+@media(max-width:480px){.emzaro-chat{padding:14px}.chat-bubble{max-width:96%}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top chat-top"><button class="icon-btn" id="menuToggle" aria-label="Open navigation">☰</button><div class="chat-brand">EMZARO <span>Trader</span><small>Paper trading</small></div><div class="top-actions"><span class="status">SIMULATION</span><button class="icon-btn" id="newView" aria-label="Back to overview">＋</button><button class="icon-btn" id="moreToggle" aria-label="More options">⋮</button></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="chat-drawer" id="chatDrawer"><div class="drawer-head"><strong>EMZARO TRADER</strong><button class="icon-btn" id="closeDrawer" aria-label="Close menu">×</button></div><a href="#overview">⌂ &nbsp; Overview</a><a href="#market">◷ &nbsp; Market watch</a><a href="#gemini">✧ &nbsp; Gemini analyst</a><a href="#forex">▥ &nbsp; Forex terminal</a><a href="#portfolioSection">▤ &nbsp; Portfolio performance</a><a href="#strategySection">⚙ &nbsp; Strategy settings</a><a href="#tradeHistory">≡ &nbsp; Trade history</a><div class="drawer-foot">Educational simulation only<br>No broker connection · No real orders</div></aside>
 <section class="hero"><div><div class="eyebrow">Strategy workspace</div><h1>Test ideas. Learn the market.</h1><p>Explore a moving-average crossover strategy with virtual funds, sample prices, and transparent results.</p></div><div class="tag">NO BROKER CONNECTION · NO REAL ORDERS</div></section>
+<section class="card emzaro-chat" id="assistantChat">
+ <div class="section-head"><div><h2>EMZARO AI Assistant</h2><div class="muted">Ask for a market scan or an explanation</div></div><span class="market-status">Gemini · Read-only analysis</span></div>
+ <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-bubble assistant"><strong>EMZARO AI</strong><p>Hi! Try <b>Scan Bitcoin</b> to check the latest available BTC/USD daily candles, RSI, SMA20 and Gemini's market commentary.</p></div></div>
+ <form class="chat-compose" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Message EMZARO… Try: Scan Bitcoin" aria-label="Message EMZARO assistant"><button class="chat-send" id="chatSend" type="submit" aria-label="Send message">↑</button></form>
+ <div class="chat-suggestions"><button type="button" data-prompt="Scan Bitcoin">Scan Bitcoin</button><button type="button" data-prompt="Explain Bitcoin RSI">Explain Bitcoin RSI</button><button type="button" data-prompt="What does SMA20 mean?">What is SMA20?</button></div>
+ <p class="hint">Bitcoin scan uses the latest published daily snapshot. Data refreshes when the scheduled GitHub workflow succeeds; it is not a live tick feed. Analysis is educational and cannot execute trades.</p>
+</section>
 <div class="grid" id="overview">
  <div class="card"><div class="metric-label">Virtual portfolio</div><div class="metric" id="portfolio">$10,000.00</div><div class="metric-sub">Starting virtual cash</div></div>
  <div class="card"><div class="metric-label">Simulated return</div><div class="metric" id="return">—</div><div class="metric-sub" id="returnSub">Run a simulation to calculate</div></div>
@@ -203,6 +230,36 @@ backdrop.addEventListener("click",()=>setDrawer(false));
 drawer.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setDrawer(false)));
 $("newView").addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"});setDrawer(false)});
 $("moreToggle").addEventListener("click",()=>setDrawer(true));
+
+
+function addChatMessage(role,html){const box=$("chatMessages"),el=document.createElement("div");el.className="chat-bubble "+role;el.innerHTML=role==="assistant"?"<strong>EMZARO AI</strong>"+html:escapeHTML(html);box.appendChild(el);box.scrollTop=box.scrollHeight;return el}
+function fmtUsd(v){const n=Number(v);return Number.isFinite(n)?"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"—"}
+async function handleChatPrompt(raw){
+ const q=String(raw||"").trim();if(!q)return;
+ addChatMessage("user",q);$("chatInput").value="";$("chatSend").disabled=true;
+ const wait=addChatMessage("assistant","<p>Checking the latest published market snapshot…</p>");
+ try{
+  const response=await fetch("./market-data.json?ts="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw Error("Market snapshot is not published yet. Try again after the GitHub Actions workflow completes.");
+  const data=await response.json(),lower=q.toLowerCase();
+  if(/bitcoin|\\bbtc\\b/.test(lower)&&/(scan|analyse|analyze|price|market|check|trend)/.test(lower)){
+   const scan=data.crypto_scan;
+   if(!scan||scan.status==="error")throw Error(scan?.ai_analysis?.summary||"Bitcoin data is not available yet. Check the Twelve Data API key and workflow run.");
+   const a=scan.ai_analysis||{},ind=scan.indicators||{},last=scan.latest||{};
+   const status=a.status==="ok"?"Gemini scan · "+escapeHTML(a.trend||"Unclear"):"Market indicators loaded; "+escapeHTML(a.summary||"AI commentary unavailable.");
+   wait.innerHTML="<strong>EMZARO AI · BITCOIN SCAN</strong><p>"+status+"</p><div class='scan-grid'><div class='scan-cell'><small>BTC/USD close</small><b>"+fmtUsd(last.close)+"</b></div><div class='scan-cell'><small>Daily change</small><b>"+(Number(ind.daily_change_pct)>0?"+":"")+Number(ind.daily_change_pct||0).toFixed(3)+"%</b></div><div class='scan-cell'><small>RSI (14)</small><b>"+Number(ind.rsi14||0).toFixed(2)+"</b></div><div class='scan-cell'><small>SMA (20)</small><b>"+fmtUsd(ind.sma20)+"</b></div><div class='scan-cell'><small>Trend vs SMA20</small><b>"+escapeHTML(ind.trend_vs_sma20||"—")+"</b></div><div class='scan-cell'><small>Educational signal</small><b>"+escapeHTML(a.signal||"HOLD")+"</b></div></div><p><b>Gemini analysis:</b> "+escapeHTML(a.summary||"AI commentary is not available in this snapshot.")+"</p><p><b>Support area:</b> "+escapeHTML(a.support||"Not established")+"<br><b>Resistance area:</b> "+escapeHTML(a.resistance||"Not established")+"</p><p><b>Risk:</b> "+escapeHTML(a.risk||"Crypto prices can change rapidly.")+"</p><p class='muted'>Candle date: "+escapeHTML(last.datetime||"—")+". Daily data, not a live tick quote. Educational analysis only.</p>";
+  }else if(/rsi/.test(lower)&&/bitcoin|btc/.test(lower)){
+   wait.innerHTML="<strong>EMZARO AI</strong><p>RSI (Relative Strength Index) is a momentum indicator from 0 to 100. Around 70 or above is commonly described as higher momentum, while around 30 or below is lower momentum. It can give false signals and should not be used alone.</p>";
+  }else if(/sma|moving average/.test(lower)){
+   wait.innerHTML="<strong>EMZARO AI</strong><p>SMA means Simple Moving Average. SMA20 is the average closing price across the latest 20 daily candles. A price above SMA20 indicates it is above that recent average, not that it must rise.</p>";
+  }else{
+   wait.innerHTML="<strong>EMZARO AI</strong><p>I can currently scan Bitcoin using the latest published BTC/USD daily data. Try <b>Scan Bitcoin</b>, or ask me to explain RSI or SMA20. More assets can be added to the scanner.</p>";
+  }
+ }catch(err){wait.innerHTML="<strong>EMZARO AI</strong><p>"+escapeHTML(err.message)+"</p>"}
+ $("chatSend").disabled=false;
+}
+$("chatForm").addEventListener("submit",e=>{e.preventDefault();handleChatPrompt($("chatInput").value)});
+$("chatSuggestions").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>handleChatPrompt(b.dataset.prompt)));
 
 const sample = [
 ["2026-01-01",100],["2026-01-02",99],["2026-01-03",98],["2026-01-04",97],["2026-01-05",98],["2026-01-06",100],["2026-01-07",103],["2026-01-08",105],["2026-01-09",104],["2026-01-10",102],["2026-01-11",100],["2026-01-12",98],["2026-01-13",97],["2026-01-14",99],["2026-01-15",102],["2026-01-16",104],["2026-01-17",107],["2026-01-18",106],["2026-01-19",105],["2026-01-20",103],["2026-01-21",101],["2026-01-22",99],["2026-01-23",98],["2026-01-24",100],["2026-01-25",103],["2026-01-26",106],["2026-01-27",108],["2026-01-28",107],["2026-01-29",109],["2026-01-30",111]
