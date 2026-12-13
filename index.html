@@ -165,7 +165,7 @@ td{color:#dedede}
  <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-bubble assistant"><strong>EMZARO AI</strong><p>Hi! Try <b>Scan Bitcoin</b> to check the latest available BTC/USD daily candles, RSI, SMA20 and Gemini's market commentary.</p></div></div>
  <form class="chat-compose" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Message EMZARO… Try: Scan Bitcoin" aria-label="Message EMZARO assistant"><button class="chat-send" id="chatSend" type="submit" aria-label="Send message">↑</button></form>
  <div class="chat-suggestions" id="chatSuggestions"><button type="button" data-prompt="Scan Bitcoin">Scan Bitcoin</button><button type="button" data-prompt="Explain Bitcoin RSI">Explain Bitcoin RSI</button><button type="button" data-prompt="What does SMA20 mean?">What is SMA20?</button></div>
- <p class="hint">Bitcoin scan uses the latest published daily snapshot. Data refreshes when the scheduled GitHub workflow succeeds; it is not a live tick feed. Analysis is educational and cannot execute trades.</p>
+ <p class="hint">Bitcoin demo orders use the latest published daily close as a simulated fill price. Say “Demo buy Bitcoin” or “Demo sell Bitcoin”. Demo only: no broker connection and no real money.</p>
 </section>
 <div class="grid" id="overview">
  <div class="card"><div class="metric-label">Virtual portfolio</div><div class="metric" id="portfolio">$10,000.00</div><div class="metric-sub">Starting virtual cash</div></div>
@@ -241,7 +241,32 @@ async function handleChatPrompt(raw){
  try{
   const response=await fetch("./market-data.json?ts="+Date.now(),{cache:"no-store"});
   if(!response.ok)throw Error("Market snapshot is not published yet. Try again after the GitHub Actions workflow completes.");
+
   const data=await response.json(),lower=q.toLowerCase();
+  const btcCommand=/(bitcoin|\\bbtc\\b)/.test(lower)&&/\\b(buy|sell)\\b/.test(lower);
+  if(btcCommand){
+   const side=(lower.match(/\\b(buy|sell)\\b/)||[])[1].toUpperCase();
+   const scan=data.crypto_scan,price=Number(scan?.latest?.close);
+   if(!scan||scan.status==="error"||!Number.isFinite(price)||price<=0)throw Error("Bitcoin price is unavailable. Wait for the market-data workflow to publish a valid BTC/USD snapshot.");
+   const state=paperState(),symbol="BTC/USD",pos=state.positions[symbol]||{qty:0,cost:0};
+   if(side==="BUY"){
+    if(pos.qty>0)throw Error("You already have an open BTC/USD demo position. Say 'sell Bitcoin' before opening another.");
+    const match=lower.match(/\\$\\s*([0-9,]+(?:\\.[0-9]+)?)/);
+    const requested=match?Number(match[1].replace(/,/g,"")):state.cash*.05;
+    const spend=Math.min(requested,state.cash*.05,state.cash);
+    if(!Number.isFinite(spend)||spend<1)throw Error("Not enough virtual cash. The default demo order uses 5% of available virtual cash.");
+    const qty=spend/price;state.cash-=spend;
+    state.positions[symbol]={qty,cost:spend,entryPrice:price,stopLoss:price*.98,takeProfit:price*1.04};
+    state.log.unshift({side:"BUY",symbol,price,qty,at:new Date().toISOString(),reason:"Chat-command demo buy"});
+    savePaper(state);
+    wait.innerHTML="<strong>EMZARO AI · DEMO ORDER FILLED</strong><p>Simulated Bitcoin BUY recorded. No real order was sent.</p><div class='scan-grid'><div class='scan-cell'><small>Demo amount</small><b>"+fmtUsd(spend)+"</b></div><div class='scan-cell'><small>Simulated BTC</small><b>"+qty.toFixed(8)+" BTC</b></div><div class='scan-cell'><small>Reference price</small><b>"+fmtUsd(price)+"</b></div><div class='scan-cell'><small>Virtual cash left</small><b>"+fmtUsd(state.cash)+"</b></div></div><p>Simulated stop-loss: "+fmtUsd(price*.98)+" · take-profit: "+fmtUsd(price*1.04)+".</p>";
+   }else{
+    if(!(pos.qty>0))throw Error("You do not have an open BTC/USD demo position to sell.");
+    const qty=pos.qty,proceeds=qty*price,pnl=proceeds-pos.cost;
+    closeVirtualPosition(state,symbol,price,"Chat-command demo sell");savePaper(state);
+    wait.innerHTML="<strong>EMZARO AI · DEMO ORDER FILLED</strong><p>Simulated Bitcoin SELL recorded. No real order was sent.</p><div class='scan-grid'><div class='scan-cell'><small>Quantity sold</small><b>"+qty.toFixed(8)+" BTC</b></div><div class='scan-cell'><small>Reference price</small><b>"+fmtUsd(price)+"</b></div><div class='scan-cell'><small>Virtual proceeds</small><b>"+fmtUsd(proceeds)+"</b></div><div class='scan-cell'><small>Realized demo P/L</small><b>"+(pnl>=0?"+":"")+fmtUsd(pnl)+"</b></div></div><p>Virtual cash now: "+fmtUsd(state.cash)+".</p>";
+   }
+  }else if(/bitcoin|\\bbtc\\b/.test(lower)&&/(scan|analyse|analyze|price|market|check|trend)/.test(lower)){
   if(/bitcoin|\\bbtc\\b/.test(lower)&&/(scan|analyse|analyze|price|market|check|trend)/.test(lower)){
    const scan=data.crypto_scan;
    if(!scan||scan.status==="error")throw Error(scan?.ai_analysis?.summary||"Bitcoin data is not available yet. Check the Twelve Data API key and workflow run.");
@@ -253,7 +278,7 @@ async function handleChatPrompt(raw){
   }else if(/sma|moving average/.test(lower)){
    wait.innerHTML="<strong>EMZARO AI</strong><p>SMA means Simple Moving Average. SMA20 is the average closing price across the latest 20 daily candles. A price above SMA20 indicates it is above that recent average, not that it must rise.</p>";
   }else{
-   wait.innerHTML="<strong>EMZARO AI</strong><p>I can currently scan Bitcoin using the latest published BTC/USD daily data. Try <b>Scan Bitcoin</b>, or ask me to explain RSI or SMA20. More assets can be added to the scanner.</p>";
+   wait.innerHTML="<strong>EMZARO AI</strong><p>I can currently scan Bitcoin using the latest published BTC/USD daily data. Try <b>Scan Bitcoin</b>, <b>Demo buy Bitcoin</b>, or <b>Demo sell Bitcoin</b>. You can also ask about RSI or SMA20.</p>";
   }
  }catch(err){wait.innerHTML="<strong>EMZARO AI</strong><p>"+escapeHTML(err.message)+"</p>"}
  $("chatSend").disabled=false;
