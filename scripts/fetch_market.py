@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch a small Twelve Data market snapshot for the static GitHub Pages site."""
+"""Fetch daily FX candles for the EMZARO Trader educational paper-trading dashboard."""
 import json
 import os
 import urllib.parse
@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 API_KEY = os.environ.get("TWELVE_DATA_API_KEY", "").strip()
-SYMBOLS = ["EUR/USD", "BTC/USD", "AAPL"]
+SYMBOLS = ["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/USD", "USD/CAD", "NZD/USD", "EUR/GBP"]
 OUT = Path("market-data.json")
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = "gemini-2.5-flash"
@@ -18,7 +18,7 @@ def fetch(symbol):
     query = urllib.parse.urlencode({
         "symbol": symbol,
         "interval": "1day",
-        "outputsize": "8",
+        "outputsize": "35",
         "apikey": API_KEY,
     })
     url = "https://api.twelvedata.com/time_series?" + query
@@ -51,7 +51,7 @@ def analyze_with_gemini(items):
                             "recent_closes": [v["close"] for v in item["values"][:8]]})
     prompt = (
         "You are an educational market-analysis assistant for a PAPER-TRADING simulator. "
-        "Analyze only the supplied delayed/daily OHLC data. Do not claim certainty or predict profits. "
+         "Analyze only supplied daily OHLC data. Do not claim certainty or predict profits. "
         "Choose exactly one action BUY, SELL, or HOLD and one symbol from the supplied list. "
         "Prefer HOLD when evidence is weak or data is insufficient. "
         "Return ONLY valid JSON with keys action, symbol, confidence, reason. "
