@@ -243,15 +243,15 @@ async function handleChatPrompt(raw){
   if(!response.ok)throw Error("Market snapshot is not published yet. Try again after the GitHub Actions workflow completes.");
 
   const data=await response.json(),lower=q.toLowerCase();
-  const btcCommand=/(bitcoin|\\bbtc\\b)/.test(lower)&&/\\b(buy|sell)\\b/.test(lower);
+  const btcCommand=/(bitcoin|\bbtc\b)/.test(lower)&&/\b(buy|sell)\b/.test(lower);
   if(btcCommand){
-   const side=(lower.match(/\\b(buy|sell)\\b/)||[])[1].toUpperCase();
+   const side=(lower.match(/\b(buy|sell)\b/)||[])[1].toUpperCase();
    const scan=data.crypto_scan,price=Number(scan?.latest?.close);
    if(!scan||scan.status==="error"||!Number.isFinite(price)||price<=0)throw Error("Bitcoin price is unavailable. Wait for the market-data workflow to publish a valid BTC/USD snapshot.");
    const state=paperState(),symbol="BTC/USD",pos=state.positions[symbol]||{qty:0,cost:0};
    if(side==="BUY"){
     if(pos.qty>0)throw Error("You already have an open BTC/USD demo position. Say 'sell Bitcoin' before opening another.");
-    const match=lower.match(/\\$\\s*([0-9,]+(?:\\.[0-9]+)?)/);
+    const match=lower.match(/\$\s*([0-9,]+(?:\.[0-9]+)?)/);
     const requested=match?Number(match[1].replace(/,/g,"")):state.cash*.05;
     const spend=Math.min(requested,state.cash*.05,state.cash);
     if(!Number.isFinite(spend)||spend<1)throw Error("Not enough virtual cash. The default demo order uses 5% of available virtual cash.");
@@ -266,8 +266,8 @@ async function handleChatPrompt(raw){
     closeVirtualPosition(state,symbol,price,"Chat-command demo sell");savePaper(state);
     wait.innerHTML="<strong>EMZARO AI · DEMO ORDER FILLED</strong><p>Simulated Bitcoin SELL recorded. No real order was sent.</p><div class='scan-grid'><div class='scan-cell'><small>Quantity sold</small><b>"+qty.toFixed(8)+" BTC</b></div><div class='scan-cell'><small>Reference price</small><b>"+fmtUsd(price)+"</b></div><div class='scan-cell'><small>Virtual proceeds</small><b>"+fmtUsd(proceeds)+"</b></div><div class='scan-cell'><small>Realized demo P/L</small><b>"+(pnl>=0?"+":"")+fmtUsd(pnl)+"</b></div></div><p>Virtual cash now: "+fmtUsd(state.cash)+".</p>";
    }
-  }else if(/bitcoin|\\bbtc\\b/.test(lower)&&/(scan|analyse|analyze|price|market|check|trend)/.test(lower)){
-  if(/bitcoin|\\bbtc\\b/.test(lower)&&/(scan|analyse|analyze|price|market|check|trend)/.test(lower)){
+  }else if(/bitcoin|\bbtc\b/.test(lower)&&/(scan|analyse|analyze|price|market|check|trend)/.test(lower)){
+  if(/bitcoin|\bbtc\b/.test(lower)&&/(scan|analyse|analyze|price|market|check|trend)/.test(lower)){
    const scan=data.crypto_scan;
    if(!scan||scan.status==="error")throw Error(scan?.ai_analysis?.summary||"Bitcoin data is not available yet. Check the Twelve Data API key and workflow run.");
    const a=scan.ai_analysis||{},ind=scan.indicators||{},last=scan.latest||{};
