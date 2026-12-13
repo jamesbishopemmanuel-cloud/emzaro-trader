@@ -72,6 +72,10 @@ td{font-variant-numeric:tabular-nums}
 
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.main{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.tag{white-space:normal}}
 @media(max-width:480px){.wrap{padding:18px 14px 35px}.grid{gap:9px}.card{padding:14px}.metric{font-size:23px}.controls{grid-template-columns:1fr 1fr}.status{font-size:10px}.chart-wrap{height:220px}}
+
+/* FX terminal */
+.fx-terminal{margin:16px 0}.fx-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.fx-toolbar select{background:#091426;color:#eaf3ff;border:1px solid #2b4566;border-radius:10px;padding:10px;min-width:150px}.fx-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:14px}.fx-chart{height:250px}.fx-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}.fx-stat{padding:12px;border-radius:12px;background:rgba(5,14,28,.65);border:1px solid rgba(105,170,255,.16)}.fx-stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase}.fx-stat b{display:block;margin-top:5px;font-size:17px}.fx-list{display:grid;gap:8px}.fx-row{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:11px;background:rgba(5,14,28,.58);border:1px solid rgba(105,170,255,.13);font-size:12px}.fx-row span:last-child{text-align:right;font-variant-numeric:tabular-nums}.fx-strength{display:grid;gap:8px}.strength-line{display:grid;grid-template-columns:42px 1fr 48px;gap:8px;align-items:center;font-size:11px}.strength-track{height:8px;background:#172840;border-radius:99px;overflow:hidden}.strength-fill{height:100%;background:linear-gradient(90deg,#4d91ff,#5ce1d2);border-radius:99px}.fx-disclaimer{font-size:11px;color:var(--muted);line-height:1.7;margin-top:12px}
+@media(max-width:850px){.fx-layout{grid-template-columns:1fr}.fx-stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -85,7 +89,33 @@ td{font-variant-numeric:tabular-nums}
  <div class="card"><div class="metric-label">Transactions</div><div class="metric" id="count">0</div><div class="metric-sub">Simulated entries and exits</div></div>
 </div>
 <section class="card" style="margin:0 0 15px"><div class="section-head"><div><h2>Live market watch</h2><div class="muted">Twelve Data · latest fetched market snapshot</div></div><div class="market-toolbar"><span class="market-status" id="marketStatus">Loading market data…</span><button class="btn secondary" id="refreshMarket" type="button">Refresh</button></div></div><div class="market-grid" id="marketCards"><div class="market-item"><div class="market-meta">Waiting for market data</div></div></div><div class="market-table table-scroll"><table><thead><tr><th>SYMBOL</th><th>DATE / TIME</th><th>OPEN</th><th>HIGH</th><th>LOW</th><th>CLOSE</th></tr></thead><tbody id="marketRows"><tr><td colspan="6" class="empty">Market data will appear when the scheduled GitHub workflow completes.</td></tr></tbody></table></div><p class="hint">Quotes are fetched by GitHub Actions using your private TWELVE_DATA_API_KEY secret. Refresh reloads the latest published snapshot; it does not request Twelve Data directly from your browser.</p></section>
-<section class="card ai-panel"><div class="section-head"><div><h2>Gemini AI market analyst</h2><div class="muted">AI-generated educational signal · virtual trading only</div></div><span class="market-status" id="aiStatus">Loading analysis…</span></div><div class="ai-signal"><span class="ai-action" id="aiAction">HOLD</span><span class="tag" id="aiSymbol">Waiting for data</span><span class="muted" id="aiConfidence">Confidence: —</span></div><p class="ai-reason" id="aiReason">Gemini will analyse the latest Twelve Data snapshot when the GitHub Actions workflow runs.</p><div class="actions"><button class="btn primary" id="executePaper" type="button" disabled>Execute virtual trade</button><button class="btn secondary" id="refreshAI" type="button">Refresh analysis</button></div><div class="ai-account"><span id="paperCash">Virtual cash: $10,000.00</span><span id="paperPosition">Open position: none</span><span id="paperPnl">Realized P/L: $0.00</span></div><p class="hint">The button only updates a local virtual portfolio in this browser. BUY uses up to 10% of virtual cash; SELL closes the virtual holding. No broker, wallet or real order is connected.</p></section>\n<div class="main">
+<section class="card ai-panel"><div class="section-head"><div><h2>Gemini AI market analyst</h2><div class="muted">AI-generated educational signal · virtual trading only</div></div><span class="market-status" id="aiStatus">Loading analysis…</span></div><div class="ai-signal"><span class="ai-action" id="aiAction">HOLD</span><span class="tag" id="aiSymbol">Waiting for data</span><span class="muted" id="aiConfidence">Confidence: —</span></div><p class="ai-reason" id="aiReason">Gemini will analyse the latest Twelve Data snapshot when the GitHub Actions workflow runs.</p><div class="actions"><button class="btn primary" id="executePaper" type="button" disabled>Execute virtual trade</button><button class="btn secondary" id="refreshAI" type="button">Refresh analysis</button></div><div class="ai-account"><span id="paperCash">Virtual cash: $10,000.00</span><span id="paperPosition">Open position: none</span><span id="paperPnl">Realized P/L: $0.00</span></div><p class="hint">The button only updates a local virtual portfolio in this browser. BUY uses up to 10% of virtual cash; SELL closes the virtual holding. No broker, wallet or real order is connected.</p></section>\n
+<section class="card fx-terminal">
+ <div class="section-head"><div><h2>Forex market terminal</h2><div class="muted">Eight major FX pairs · daily candles · technical study</div></div><div class="fx-toolbar"><select id="fxPair" aria-label="Select currency pair"></select><span class="market-status" id="fxUpdated">Waiting for FX data</span></div></div>
+ <div class="fx-layout">
+  <div>
+   <div class="fx-stats">
+    <div class="fx-stat"><small>Latest close</small><b id="fxPrice">—</b></div>
+    <div class="fx-stat"><small>Daily change</small><b id="fxChange">—</b></div>
+    <div class="fx-stat"><small>RSI (14)</small><b id="fxRsi">—</b></div>
+    <div class="fx-stat"><small>Trend (SMA 20)</small><b id="fxTrend">—</b></div>
+   </div>
+   <div class="chart-wrap fx-chart"><canvas id="fxChart" aria-label="Selected forex pair daily closing prices"></canvas></div>
+   <div class="muted" id="fxCandleInfo">Select a pair to inspect its daily candle history.</div>
+  </div>
+  <div>
+   <div class="section-head"><h2>Technical indicators</h2><span class="muted">Calculated from daily closes</span></div>
+   <div class="fx-list" id="fxIndicators"></div>
+   <div class="side-note"><strong>Indicator guide</strong><br>RSI estimates momentum; MACD compares moving averages; Bollinger Bands show recent volatility; SMA compares average prices. These are learning tools, not reliable predictions.</div>
+  </div>
+ </div>
+ <div class="fx-layout" style="margin-top:16px">
+  <div><div class="section-head"><h2>Currency strength estimate</h2><span class="muted">Relative daily moves in available pairs</span></div><div class="fx-strength" id="fxStrength"></div></div>
+  <div><div class="section-head"><h2>Forex sessions (UTC)</h2><span class="muted" id="fxClock">UTC —</span></div><div class="fx-list" id="fxSessions"></div></div>
+ </div>
+ <p class="fx-disclaimer">Feed uses daily historical candles fetched by the scheduled GitHub Actions workflow. It is not a tick-by-tick live feed; update frequency and availability depend on your Twelve Data plan and API limits. Technical readings are educational, not trading instructions. This dashboard does not connect to a broker or place orders.</p>
+</section>
+<div class="main">
  <section class="card"><div class="section-head"><h2>Portfolio performance</h2><span class="muted" id="chartCaption">Waiting for simulation</span></div><div class="chart-wrap"><canvas id="chart" aria-label="Simulated portfolio value chart"></canvas></div></section>
  <aside class="card"><div class="section-head"><h2>Strategy settings</h2><span class="muted">MA crossover</span></div>
   <div class="controls">
@@ -153,7 +183,7 @@ function draw(values=[]){
 $("run").addEventListener("click",simulate);
 $("reset").addEventListener("click",()=>{$("cash").value=10000;$("fee").value=".10";$("fast").value=3;$("slow").value=6;prices=sample.map(([date,close])=>({date,close}));$("dataLabel").textContent="Using 30 rows of synthetic sample prices.";lastResult=null;$("portfolio").textContent=money(10000);$("return").textContent="—";$("return").className="metric";$("returnSub").textContent="Run a simulation to calculate";$("drawdown").textContent="—";$("count").textContent="0";$("chartCaption").textContent="Waiting for simulation";$("tradeCount").textContent="No trades yet";$("trades").innerHTML='<tr><td colspan="5" class="empty">Run the simulation to view its trade log.</td></tr>';draw()});
 $("csv").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const text=await file.text(),lines=text.trim().split(/\r?\n/);const headers=lines.shift().split(",").map(x=>x.trim().toLowerCase());const di=headers.indexOf("date"),ci=headers.indexOf("close");if(di<0||ci<0)throw Error("CSV must include Date and Close columns.");const parsed=lines.map((line,i)=>{const cells=line.split(",");const close=Number(cells[ci]);if(!cells[di]||!Number.isFinite(close)||close<=0)throw Error("Invalid row "+(i+2)+". Check dates and positive closing prices.");return{date:cells[di].trim(),close}});if(parsed.length<3)throw Error("Add at least three data rows.");prices=parsed;$("dataLabel").textContent="Loaded "+parsed.length+" rows from "+file.name+". Press Run simulation.";e.target.value="";draw()}catch(err){alert(err.message);e.target.value=""}});
-async function loadMarketData(){const status=$("marketStatus"),cards=$("marketCards"),rows=$("marketRows");status.textContent="Checking published snapshot…";try{const response=await fetch("./market-data.json?ts="+Date.now(),{cache:"no-store"});if(!response.ok)throw Error("No market snapshot published yet.");const data=await response.json();if(!Array.isArray(data.items)||!data.items.length)throw Error(data.message||"No market data available. Check the Twelve Data secret and workflow.");cards.innerHTML=data.items.map(item=>'<div class="market-item"><div class="market-symbol">'+escapeHTML(item.symbol)+'</div><div class="market-price">'+(item.latest?money(Number(item.latest.close)):"—")+'</div><div class="market-meta">'+escapeHTML(item.latest?.datetime||"No quote")+'</div></div>').join("");rows.innerHTML=data.items.flatMap(item=>(item.values||[]).slice(0,8).map(v=>'<tr><td>'+escapeHTML(item.symbol)+'</td><td>'+escapeHTML(v.datetime)+'</td><td>'+money(Number(v.open))+'</td><td>'+money(Number(v.high))+'</td><td>'+money(Number(v.low))+'</td><td>'+money(Number(v.close))+'</td></tr>')).join("")||'<tr><td colspan="6" class="empty">No historical rows returned.</td></tr>';status.textContent="Updated "+new Date(data.updated_at).toLocaleString()+" · snapshot";}catch(err){status.textContent=err.message;cards.innerHTML='<div class="market-item"><div class="market-meta">'+escapeHTML(err.message)+'</div></div>';rows.innerHTML='<tr><td colspan="6" class="empty">Market feed unavailable. Check that TWELVE_DATA_API_KEY is saved in GitHub Actions Secrets and the market-data workflow succeeded.</td></tr>'}}
+async function loadMarketData(){const status=$("marketStatus"),cards=$("marketCards"),rows=$("marketRows");status.textContent="Checking published snapshot…";try{const response=await fetch("./market-data.json?ts="+Date.now(),{cache:"no-store"});if(!response.ok)throw Error("No market snapshot published yet.");const data=await response.json();if(!Array.isArray(data.items)||!data.items.length)throw Error(data.message||"No market data available. Check the Twelve Data secret and workflow.");cards.innerHTML=data.items.map(item=>'<div class="market-item"><div class="market-symbol">'+escapeHTML(item.symbol)+'</div><div class="market-price">'+(item.latest?money(Number(item.latest.close)):"—")+'</div><div class="market-meta">'+escapeHTML(item.latest?.datetime||"No quote")+'</div></div>').join("");rows.innerHTML=data.items.flatMap(item=>(item.values||[]).slice(0,8).map(v=>'<tr><td>'+escapeHTML(item.symbol)+'</td><td>'+escapeHTML(v.datetime)+'</td><td>'+money(Number(v.open))+'</td><td>'+money(Number(v.high))+'</td><td>'+money(Number(v.low))+'</td><td>'+money(Number(v.close))+'</td></tr>')).join("")||'<tr><td colspan="6" class="empty">No historical rows returned.</td></tr>';status.textContent="Updated "+new Date(data.updated_at).toLocaleString()+" · snapshot";renderFxTerminal(data);}catch(err){status.textContent=err.message;cards.innerHTML='<div class="market-item"><div class="market-meta">'+escapeHTML(err.message)+'</div></div>';rows.innerHTML='<tr><td colspan="6" class="empty">Market feed unavailable. Check that TWELVE_DATA_API_KEY is saved in GitHub Actions Secrets and the market-data workflow succeeded.</td></tr>'}}
 $("refreshMarket").addEventListener("click",loadMarketData);
 const PAPER_KEY="emzaro-paper-v1";
 let aiSignal=null,marketSnapshot=null;
@@ -161,6 +191,60 @@ function paperState(){try{return JSON.parse(localStorage.getItem(PAPER_KEY))||{c
 function savePaper(s){localStorage.setItem(PAPER_KEY,JSON.stringify(s));renderPaper()}
 function renderPaper(){const s=paperState();$("paperCash").textContent="Virtual cash: "+money(s.cash);const positions=Object.entries(s.positions||{}).filter(([,p])=>p.qty>0);$("paperPosition").textContent="Open position: "+(positions.length?positions.map(([sym,p])=>sym+" "+p.qty.toFixed(6)).join(", "):"none");$("paperPnl").textContent="Realized P/L: "+money(s.realized)}
 async function loadAiAnalysis(){const status=$("aiStatus"),btn=$("executePaper");status.textContent="Loading Gemini result…";btn.disabled=true;try{const r=await fetch("./market-data.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("No published market snapshot.");marketSnapshot=await r.json();const a=marketSnapshot.ai_analysis;if(!a)throw Error("Gemini analysis is not in the latest snapshot. Check GEMINI_API_KEY and Actions.");aiSignal=a;$("aiAction").textContent=a.action||"HOLD";$("aiSymbol").textContent=a.symbol||"—";$("aiConfidence").textContent="Confidence: "+(Number(a.confidence)||0)+"%";$("aiReason").textContent=a.reason||"No explanation supplied.";status.textContent=a.status==="ok"?"Analysis updated "+new Date(marketSnapshot.updated_at).toLocaleString():"Analysis unavailable";btn.disabled=!(a.status==="ok"&&["BUY","SELL"].includes(a.action));}catch(e){status.textContent=e.message;$("aiReason").textContent=e.message;aiSignal=null}renderPaper()}
+
+let fxData=null;
+function sma(a,n){if(a.length<n)return null;return a.slice(-n).reduce((x,y)=>x+y,0)/n}
+function emaSeries(a,n){if(!a.length)return[];const k=2/(n+1),out=[a[0]];for(let i=1;i<a.length;i++)out.push(a[i]*k+out[i-1]*(1-k));return out}
+function rsi(a,n=14){if(a.length<=n)return null;let up=0,down=0;for(let i=a.length-n;i<a.length;i++){const d=a[i]-a[i-1];if(d>0)up+=d;else down-=d}if(down===0)return 100;return 100-100/(1+(up/n)/(down/n))}
+function renderFxTerminal(data){
+ fxData=data;const pairs=(data.items||[]).filter(x=>x.symbol.includes("/")&&x.values?.length);
+ const select=$("fxPair");if(!pairs.length){$("fxUpdated").textContent="No FX pairs in snapshot";return}
+ const previous=select.value;select.innerHTML=pairs.map(x=>'<option value="'+escapeHTML(x.symbol)+'">'+escapeHTML(x.symbol)+'</option>').join("");
+ if(pairs.some(x=>x.symbol===previous))select.value=previous;
+ $("fxUpdated").textContent="Daily data · "+new Date(data.updated_at).toLocaleString();
+ renderFxPair();renderFxStrength(pairs);renderFxSessions();
+}
+function renderFxPair(){
+ if(!fxData)return;const pair=fxData.items.find(x=>x.symbol===$("fxPair").value);if(!pair)return;
+ const candles=(pair.values||[]).slice().reverse(),closes=candles.map(x=>Number(x.close)).filter(Number.isFinite);
+ if(!closes.length)return;const last=closes.at(-1),prev=closes.at(-2)||last,change=(last/prev-1)*100,avg20=sma(closes,20),avg50=sma(closes,50),r=rsi(closes,14);
+ const ema12=emaSeries(closes,12),ema26=emaSeries(closes,26),macd=ema12.at(-1)-ema26.at(-1),signal=emaSeries(ema12.map((v,i)=>v-ema26[i]),9).at(-1);
+ const window=closes.slice(-20),mean=sma(window,20),sd=Math.sqrt(window.reduce((s,v)=>s+(v-mean)**2,0)/window.length);
+ $("fxPrice").textContent=last.toFixed(pair.symbol.endsWith("JPY")?3:5);
+ $("fxChange").textContent=(change>=0?"+":"")+change.toFixed(3)+"%";$("fxChange").className=change>=0?"positive":"negative";
+ $("fxRsi").textContent=r===null?"Need 15+ candles":r.toFixed(1);
+ $("fxTrend").textContent=avg20===null?"Need 20 candles":last>avg20?"Above SMA 20":"Below SMA 20";
+ const rows=[
+ ["SMA 20",avg20===null?"Insufficient data":avg20.toFixed(5)],
+ ["SMA 50",avg50===null?"Insufficient data":avg50.toFixed(5)],
+ ["MACD (12,26)",macd.toFixed(6)],
+ ["MACD signal",signal.toFixed(6)],
+ ["Bollinger upper",mean===null?"—":(mean+2*sd).toFixed(5)],
+ ["Bollinger lower",mean===null?"—":(mean-2*sd).toFixed(5)]
+ ];
+ $("fxIndicators").innerHTML=rows.map(x=>'<div class="fx-row"><span>'+x[0]+'</span><span>'+x[1]+'</span></div>').join("");
+ $("fxCandleInfo").textContent=candles.length+" daily candles · latest candle "+(pair.latest?.datetime||"date unavailable")+" · chart shows closing prices.";
+ drawFx(closes);
+}
+function drawFx(values){
+ const c=$("fxChart"),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(1,rect.width*dpr);c.height=Math.max(1,rect.height*dpr);const ctx=c.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);const w=rect.width,h=rect.height,p=22;ctx.clearRect(0,0,w,h);ctx.strokeStyle="#26364c";
+ for(let i=0;i<4;i++){const y=p+i*(h-2*p)/3;ctx.beginPath();ctx.moveTo(p,y);ctx.lineTo(w-p,y);ctx.stroke()}
+ if(values.length<2)return;const min=Math.min(...values),max=Math.max(...values),range=max-min||1;ctx.beginPath();values.forEach((v,i)=>{const x=p+i*(w-2*p)/(values.length-1),y=h-p-(v-min)/range*(h-2*p);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle="#5ce1d2";ctx.lineWidth=2.3;ctx.stroke();
+}
+function renderFxStrength(pairs){
+ const scores={USD:[],EUR:[],GBP:[],JPY:[],CHF:[],AUD:[],CAD:[],NZD:[]};
+ for(const p of pairs){const vals=(p.values||[]).slice().reverse().map(x=>Number(x.close));if(vals.length<2)continue;const pct=(vals.at(-1)/vals.at(-2)-1)*100,[base,quote]=p.symbol.split("/");if(scores[base])scores[base].push(pct);if(scores[quote])scores[quote].push(-pct)}
+ const vals=Object.entries(scores).map(([k,v])=>[k,v.length?v.reduce((a,b)=>a+b,0)/v.length:null]).filter(x=>x[1]!==null);
+ const max=Math.max(0.1,...vals.map(x=>Math.abs(x[1])));
+ $("fxStrength").innerHTML=vals.sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="strength-line"><b>'+k+'</b><div class="strength-track"><div class="strength-fill" style="width:'+Math.max(2,Math.abs(v)/max*100)+'%"></div></div><span>'+(v>=0?"+":"")+v.toFixed(3)+"%</span></div>").join("")||'<div class="muted">Strength estimate unavailable.</div>';
+}
+function renderFxSessions(){
+ const now=new Date(),mins=now.getUTCHours()*60+now.getUTCMinutes(),sessions=[["Sydney",22*60,7*60],["Tokyo",0,9*60],["London",8*60,17*60],["New York",13*60,22*60]];
+ $("fxClock").textContent="UTC "+now.toISOString().slice(11,16);
+ $("fxSessions").innerHTML=sessions.map(([name,start,end])=>{const active=start<end?mins>=start&&mins<end:mins>=start||mins<end;return '<div class="fx-row"><span>'+name+'</span><b class="'+(active?"positive":"muted")+'">'+(active?"OPEN":"CLOSED")+'</b></div>'}).join("");
+}
+$("fxPair").addEventListener("change",renderFxPair);
+
 function executePaperTrade(){if(!aiSignal||!marketSnapshot)return;const item=(marketSnapshot.items||[]).find(x=>x.symbol===aiSignal.symbol),price=Number(item?.latest?.close);if(!Number.isFinite(price)||price<=0){alert("No valid latest price for this virtual trade.");return}const s=paperState(),pos=s.positions[aiSignal.symbol]||{qty:0,cost:0};if(aiSignal.action==="BUY"){if(pos.qty>0){alert("A virtual position is already open for this symbol.");return}const spend=Math.min(s.cash,s.cash*.10);if(spend<1){alert("Not enough virtual cash.");return}const qty=spend/price;s.cash-=spend;s.positions[aiSignal.symbol]={qty,cost:spend};s.log.unshift({side:"BUY",symbol:aiSignal.symbol,price,qty,at:new Date().toISOString()})}else if(aiSignal.action==="SELL"){if(pos.qty<=0){alert("There is no virtual holding to sell for this symbol.");return}s.cash+=pos.qty*price;s.realized+=pos.qty*price-pos.cost;s.log.unshift({side:"SELL",symbol:aiSignal.symbol,price,qty:pos.qty,at:new Date().toISOString()});delete s.positions[aiSignal.symbol]}savePaper(s);$("aiStatus").textContent="Virtual "+aiSignal.action+" recorded. No real order was sent.";$("executePaper").disabled=true}
 $("executePaper").addEventListener("click",executePaperTrade);$("refreshAI").addEventListener("click",loadAiAnalysis);renderPaper();loadAiAnalysis();
 
