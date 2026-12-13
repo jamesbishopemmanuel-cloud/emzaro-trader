@@ -1,23 +1,25 @@
-# EMZARO Trader — Paper Trading Bot
+# EMZARO Trader — Paper Trading Lab
 
-An educational, local-only trading simulator. It runs a simple moving-average crossover experiment against a CSV of historical/sample closing prices and reports hypothetical results.
+A responsive browser-based paper-trading simulator and a Python command-line backtester. The website runs locally in the browser and can be published free with GitHub Pages.
 
-## Safety and scope
+## Website
 
-- **Paper trading only:** no broker, exchange, wallet, deposits, withdrawals, API keys, or live order execution.
-- Results are hypothetical and do not predict future performance.
-- The included prices are synthetic sample data, not live market quotes or trading signals.
-- This is a coding/financial-literacy project, not investment advice.
+After GitHub Pages is enabled with **Settings → Pages → Build and deployment → Source: GitHub Actions**, the workflow in `.github/workflows/pages.yml` publishes the root `index.html` whenever changes are pushed to `main`.
 
-## Requirements
+The website includes:
+- Responsive dashboard with virtual portfolio, hypothetical return, drawdown, and transaction metrics.
+- Moving-average crossover simulation with adjustable fast/slow windows and simulated fees.
+- Synthetic sample prices and CSV import (`Date,Close` columns).
+- Performance chart and simulated trade log.
+- No server, external packages, or API keys required.
 
-- Python 3.10+
-- No third-party packages required
+## Run the Python simulator
 
-## Run
+Requires Python 3.10+; no third-party dependencies:
 
 ```bash
 python paper_bot.py --data data/sample_prices.csv
+python -m unittest -v
 ```
 
 Optional settings:
@@ -26,17 +28,16 @@ Optional settings:
 python paper_bot.py --data data/sample_prices.csv --cash 10000 --fast 3 --slow 6 --fee 0.001
 ```
 
-The simulator uses a long-only moving-average crossover:
-- Buy when the fast average crosses above the slow average.
-- Sell when the fast average crosses below the slow average.
-- Signals are calculated from a completed row and filled at the **next row's close** to avoid same-row look-ahead.
-- Each entry uses at most 25% of current equity; no borrowing or short selling is allowed.
-- A fee is applied to each simulated transaction.
+## Strategy
 
-## Input CSV
+- Buy when the fast moving average crosses above the slow moving average.
+- Sell when the fast moving average crosses below the slow moving average.
+- Simulated fills occur at the next data row's close.
+- Entries are capped at 25% of current virtual equity.
+- No borrowing or short selling.
 
-The CSV must contain columns named `Date` and `Close`. Dates should be in ascending order and prices must be positive numbers.
+## Safety and limitations
 
-## Important limitations
+**Paper trading only.** This project does not connect to a broker or exchange and cannot place live orders, access wallets, deposit or withdraw funds, or manage real money. The built-in prices are synthetic sample data, not live quotes or trading signals. Results are hypothetical and do not predict future performance.
 
-This basic model omits spreads, slippage, taxes, market impact, liquidity constraints, outages, and many real-world execution effects. A backtest can be misleading, especially on small or synthetic datasets. Do not use its output as a reason to risk real money.
+The model omits spreads, slippage, taxes, liquidity constraints, outages, and other real-world execution effects. Use this project for software learning and financial education, not as investment advice.
