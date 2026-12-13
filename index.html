@@ -76,21 +76,79 @@ td{font-variant-numeric:tabular-nums}
 /* FX terminal */
 .fx-terminal{margin:16px 0}.fx-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.fx-toolbar select{background:#091426;color:#eaf3ff;border:1px solid #2b4566;border-radius:10px;padding:10px;min-width:150px}.fx-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:14px}.fx-chart{height:250px}.fx-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}.fx-stat{padding:12px;border-radius:12px;background:rgba(5,14,28,.65);border:1px solid rgba(105,170,255,.16)}.fx-stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase}.fx-stat b{display:block;margin-top:5px;font-size:17px}.fx-list{display:grid;gap:8px}.fx-row{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:11px;background:rgba(5,14,28,.58);border:1px solid rgba(105,170,255,.13);font-size:12px}.fx-row span:last-child{text-align:right;font-variant-numeric:tabular-nums}.fx-strength{display:grid;gap:8px}.strength-line{display:grid;grid-template-columns:42px 1fr 48px;gap:8px;align-items:center;font-size:11px}.strength-track{height:8px;background:#172840;border-radius:99px;overflow:hidden}.strength-fill{height:100%;background:linear-gradient(90deg,#4d91ff,#5ce1d2);border-radius:99px}.fx-disclaimer{font-size:11px;color:var(--muted);line-height:1.7;margin-top:12px}
 @media(max-width:850px){.fx-layout{grid-template-columns:1fr}.fx-stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ChatGPT-inspired mobile conversation shell */
+:root{--bg:#080808;--panel:#171717;--panel2:#202020;--line:#303030;--muted:#a1a1aa;--text:#f4f4f5;--blue:#d4d4d8;--cyan:#e4e4e7;--green:#86efac}
+body{background:#080808;color:#f4f4f5;background-image:none;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+body:before{display:none}
+.wrap{max-width:900px;padding:92px 24px 90px}
+.top.chat-top{position:fixed;z-index:30;top:0;left:0;right:0;max-width:none;margin:0;padding:13px 18px;height:66px;border:0;border-bottom:1px solid rgba(255,255,255,.07);border-radius:0;background:rgba(8,8,8,.94);backdrop-filter:blur(18px);box-shadow:none;display:grid;grid-template-columns:44px 1fr auto;align-items:center}
+.icon-btn{width:42px;height:42px;border:0;border-radius:50%;background:#242424;color:#f4f4f5;font-size:23px;display:grid;place-items:center;cursor:pointer}
+.icon-btn:hover{background:#333}
+.chat-brand{text-align:center;font-size:16px;font-weight:700;letter-spacing:-.03em}
+.chat-brand span{color:#a1a1aa;font-weight:500}
+.chat-brand small{display:block;font-size:10px;color:#8d8d8d;font-weight:500;letter-spacing:.02em}
+.top-actions{display:flex;align-items:center;gap:8px}
+.top-actions .status{font-size:9px;padding:6px 8px;border-color:#3d3d3d;background:#202020;color:#bdbdbd;box-shadow:none}
+.top-actions .icon-btn{width:38px;height:38px;background:transparent;font-size:24px}
+.brand,.logo{display:none}
+.hero{display:block;padding:20px 2px 24px;margin:0 0 16px;border-bottom:1px solid #292929}
+.eyebrow{color:#a3a3a3;font-size:10px}
+.hero h1{background:none;color:#f5f5f5;-webkit-text-fill-color:currentColor;font-size:clamp(30px,5vw,42px);letter-spacing:-.045em}
+.hero p{color:#b4b4b4;line-height:1.75}
+.tag{display:inline-block;margin-top:14px;background:#1d1d1d;border-color:#383838;color:#c5c5c5}
+.grid{gap:0;background:transparent;border:1px solid #303030;border-radius:16px;overflow:hidden}
+.grid>.card{background:#111;border:0;border-right:1px solid #303030;border-radius:0;box-shadow:none;padding:17px}
+.grid>.card:last-child{border-right:0}
+.grid>.card:after{display:none}
+.card,.ai-panel{background:#111;border:1px solid #303030;border-radius:16px;box-shadow:none;backdrop-filter:none}
+.card:hover,.grid>.card:hover{border-color:#444;transform:none}
+.metric-label,.muted,.metric-sub{color:#a1a1aa}
+.metric{color:#f5f5f5}
+.section-head h2,.card h2{font-size:15px;color:#f5f5f5}
+.btn{border-radius:999px}
+.primary{background:#f4f4f5;color:#171717;box-shadow:none}
+.secondary{background:#252525;color:#f4f4f5;border:1px solid #3a3a3a}
+.market-item,.fx-stat,.fx-row,.side-note,.ai-account{background:#191919;border:1px solid #303030;color:#ddd}
+.market-symbol,.side-note strong{color:#f4f4f5}
+.market-price,.ai-action{color:#f4f4f5}
+.ai-panel{background:#111;border-color:#303030}
+.ai-reason{color:#c4c4c4}
+.field input,.fx-toolbar select{background:#1c1c1c;border-color:#3b3b3b;color:#f4f4f5}
+.upload{background:#171717;border-color:#444;color:#ccc}
+table th,th{color:#a1a1aa}
+td{color:#dedede}
+.notice{background:#211e17;border-color:#51452d;color:#e4d6ad}
+.footer{border-color:#303030}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:39;opacity:0;pointer-events:none;transition:opacity .2s}
+.chat-drawer{position:fixed;z-index:40;inset:0 auto 0 0;width:min(300px,84vw);padding:18px;background:#171717;border-right:1px solid #333;transform:translateX(-105%);transition:transform .22s ease;display:flex;flex-direction:column;gap:7px}
+.chat-drawer.open{transform:translateX(0)}
+.drawer-backdrop.open{opacity:1;pointer-events:auto}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid #333;margin-bottom:8px;font-size:12px;letter-spacing:.08em}
+.drawer-head .icon-btn{background:#292929}
+.chat-drawer a{display:block;padding:12px 13px;border-radius:10px;color:#e5e5e5;text-decoration:none;font-size:14px}
+.chat-drawer a:hover{background:#292929}
+.drawer-foot{margin-top:auto;padding:14px 4px;color:#929292;font-size:11px;line-height:1.7;border-top:1px solid #333}
+.chat-section{margin-bottom:14px!important}
+.fx-layout{gap:12px}
+.footer{padding-bottom:12px}
+@media(max-width:850px){.wrap{padding:82px 16px 80px}.top.chat-top{padding:10px 12px}.grid{grid-template-columns:repeat(2,1fr)}.grid>.card:nth-child(2){border-right:0}.grid>.card:nth-child(-n+2){border-bottom:1px solid #303030}.main{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{padding:78px 12px 72px}.top.chat-top{height:60px;grid-template-columns:40px 1fr auto;padding:8px 10px}.chat-brand{font-size:15px}.top-actions{gap:2px}.top-actions .status{display:none}.top-actions .icon-btn{width:34px;height:36px}.hero h1{font-size:31px}.hero{padding-top:12px}.grid{margin:14px 0}.grid>.card{padding:13px}.metric{font-size:22px}.card{padding:15px}.market-grid{grid-template-columns:1fr 1fr}.chart-wrap{height:220px}.fx-stats{grid-template-columns:repeat(2,1fr)}.fx-layout{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.ai-account{gap:10px}.section-head{align-items:flex-start;flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand"><div class="logo">E</div><div>EMZARO TRADER<small>PAPER TRADING LAB</small></div></div><div class="status">● SIMULATION MODE</div></header>
+<header class="top chat-top"><button class="icon-btn" id="menuToggle" aria-label="Open navigation">☰</button><div class="chat-brand">EMZARO <span>Trader</span><small>Paper trading</small></div><div class="top-actions"><span class="status">SIMULATION</span><button class="icon-btn" id="newView" aria-label="Back to overview">＋</button><button class="icon-btn" id="moreToggle" aria-label="More options">⋮</button></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="chat-drawer" id="chatDrawer"><div class="drawer-head"><strong>EMZARO TRADER</strong><button class="icon-btn" id="closeDrawer" aria-label="Close menu">×</button></div><a href="#overview">⌂ &nbsp; Overview</a><a href="#market">◷ &nbsp; Market watch</a><a href="#gemini">✧ &nbsp; Gemini analyst</a><a href="#forex">▥ &nbsp; Forex terminal</a><a href="#portfolioSection">▤ &nbsp; Portfolio performance</a><a href="#strategySection">⚙ &nbsp; Strategy settings</a><a href="#tradeHistory">≡ &nbsp; Trade history</a><div class="drawer-foot">Educational simulation only<br>No broker connection · No real orders</div></aside>
 <section class="hero"><div><div class="eyebrow">Strategy workspace</div><h1>Test ideas. Learn the market.</h1><p>Explore a moving-average crossover strategy with virtual funds, sample prices, and transparent results.</p></div><div class="tag">NO BROKER CONNECTION · NO REAL ORDERS</div></section>
-<div class="grid">
+<div class="grid" id="overview">
  <div class="card"><div class="metric-label">Virtual portfolio</div><div class="metric" id="portfolio">$10,000.00</div><div class="metric-sub">Starting virtual cash</div></div>
  <div class="card"><div class="metric-label">Simulated return</div><div class="metric" id="return">—</div><div class="metric-sub" id="returnSub">Run a simulation to calculate</div></div>
  <div class="card"><div class="metric-label">Maximum drawdown</div><div class="metric" id="drawdown">—</div><div class="metric-sub">Peak-to-trough decline</div></div>
  <div class="card"><div class="metric-label">Transactions</div><div class="metric" id="count">0</div><div class="metric-sub">Simulated entries and exits</div></div>
 </div>
-<section class="card" style="margin:0 0 15px"><div class="section-head"><div><h2>Live market watch</h2><div class="muted">Twelve Data · latest fetched market snapshot</div></div><div class="market-toolbar"><span class="market-status" id="marketStatus">Loading market data…</span><button class="btn secondary" id="refreshMarket" type="button">Refresh</button></div></div><div class="market-grid" id="marketCards"><div class="market-item"><div class="market-meta">Waiting for market data</div></div></div><div class="market-table table-scroll"><table><thead><tr><th>SYMBOL</th><th>DATE / TIME</th><th>OPEN</th><th>HIGH</th><th>LOW</th><th>CLOSE</th></tr></thead><tbody id="marketRows"><tr><td colspan="6" class="empty">Market data will appear when the scheduled GitHub workflow completes.</td></tr></tbody></table></div><p class="hint">Quotes are fetched by GitHub Actions using your private TWELVE_DATA_API_KEY secret. Refresh reloads the latest published snapshot; it does not request Twelve Data directly from your browser.</p></section>
-<section class="card ai-panel"><div class="section-head"><div><h2>Gemini AI market analyst</h2><div class="muted">AI-generated educational signal · virtual trading only</div></div><span class="market-status" id="aiStatus">Loading analysis…</span></div><div class="ai-signal"><span class="ai-action" id="aiAction">HOLD</span><span class="tag" id="aiSymbol">Waiting for data</span><span class="muted" id="aiConfidence">Confidence: —</span></div><p class="ai-reason" id="aiReason">Gemini will analyse the latest Twelve Data snapshot when the GitHub Actions workflow runs.</p><div class="actions"><button class="btn primary" id="executePaper" type="button" disabled>Execute virtual trade manually</button><button class="btn secondary" id="refreshAI" type="button">Refresh analysis</button><button class="btn secondary" id="autoToggle" type="button" aria-pressed="true">Auto paper trader: ON</button></div><div class="ai-account"><span id="paperCash">Virtual cash: $10,000.00</span><span id="paperPosition">Open position: none</span><span id="paperPnl">Realized P/L: $0.00</span></div><div class="table-scroll" style="margin-top:14px"><table><thead><tr><th>RECENT VIRTUAL ACTIVITY</th><th>DETAIL</th><th>TIME</th></tr></thead><tbody id="autoTradeHistory"><tr><td colspan="3" class="empty">No virtual trades yet.</td></tr></tbody></table></div><p class="hint">Automatic mode applies each new Gemini snapshot once in this browser. It uses a 65% confidence threshold, risks up to 5% of available virtual cash per entry, and applies a simulated 2% stop-loss / 4% take-profit. Positions and history are stored only in this browser. While this page is open, it checks for new snapshots every 5 minutes; GitHub Actions refreshes the daily-data snapshot about every 30 minutes. No broker, wallet or real order is connected.</p></section>\n
-<section class="card fx-terminal">
+<section class="card chat-section" id="market" style="margin:0 0 15px"><div class="section-head"><div><h2>Live market watch</h2><div class="muted">Twelve Data · latest fetched market snapshot</div></div><div class="market-toolbar"><span class="market-status" id="marketStatus">Loading market data…</span><button class="btn secondary" id="refreshMarket" type="button">Refresh</button></div></div><div class="market-grid" id="marketCards"><div class="market-item"><div class="market-meta">Waiting for market data</div></div></div><div class="market-table table-scroll"><table><thead><tr><th>SYMBOL</th><th>DATE / TIME</th><th>OPEN</th><th>HIGH</th><th>LOW</th><th>CLOSE</th></tr></thead><tbody id="marketRows"><tr><td colspan="6" class="empty">Market data will appear when the scheduled GitHub workflow completes.</td></tr></tbody></table></div><p class="hint">Quotes are fetched by GitHub Actions using your private TWELVE_DATA_API_KEY secret. Refresh reloads the latest published snapshot; it does not request Twelve Data directly from your browser.</p></section>
+<section class="card ai-panel chat-section" id="gemini"><div class="section-head"><div><h2>Gemini AI market analyst</h2><div class="muted">AI-generated educational signal · virtual trading only</div></div><span class="market-status" id="aiStatus">Loading analysis…</span></div><div class="ai-signal"><span class="ai-action" id="aiAction">HOLD</span><span class="tag" id="aiSymbol">Waiting for data</span><span class="muted" id="aiConfidence">Confidence: —</span></div><p class="ai-reason" id="aiReason">Gemini will analyse the latest Twelve Data snapshot when the GitHub Actions workflow runs.</p><div class="actions"><button class="btn primary" id="executePaper" type="button" disabled>Execute virtual trade manually</button><button class="btn secondary" id="refreshAI" type="button">Refresh analysis</button><button class="btn secondary" id="autoToggle" type="button" aria-pressed="true">Auto paper trader: ON</button></div><div class="ai-account"><span id="paperCash">Virtual cash: $10,000.00</span><span id="paperPosition">Open position: none</span><span id="paperPnl">Realized P/L: $0.00</span></div><div class="table-scroll" style="margin-top:14px"><table><thead><tr><th>RECENT VIRTUAL ACTIVITY</th><th>DETAIL</th><th>TIME</th></tr></thead><tbody id="autoTradeHistory"><tr><td colspan="3" class="empty">No virtual trades yet.</td></tr></tbody></table></div><p class="hint">Automatic mode applies each new Gemini snapshot once in this browser. It uses a 65% confidence threshold, risks up to 5% of available virtual cash per entry, and applies a simulated 2% stop-loss / 4% take-profit. Positions and history are stored only in this browser. While this page is open, it checks for new snapshots every 5 minutes; GitHub Actions refreshes the daily-data snapshot about every 30 minutes. No broker, wallet or real order is connected.</p></section>\n
+<section class="card fx-terminal chat-section" id="forex">
  <div class="section-head"><div><h2>Forex market terminal</h2><div class="muted">Eight major FX pairs · daily candles · technical study</div></div><div class="fx-toolbar"><select id="fxPair" aria-label="Select currency pair"></select><span class="market-status" id="fxUpdated">Waiting for FX data</span></div></div>
  <div class="fx-layout">
   <div>
@@ -115,9 +173,9 @@ td{font-variant-numeric:tabular-nums}
  </div>
  <p class="fx-disclaimer">Feed uses daily historical candles fetched by the scheduled GitHub Actions workflow. It is not a tick-by-tick live feed; update frequency and availability depend on your Twelve Data plan and API limits. Technical readings are educational, not trading instructions. This dashboard does not connect to a broker or place orders.</p>
 </section>
-<div class="main">
+<div class="main" id="portfolioSection">
  <section class="card"><div class="section-head"><h2>Portfolio performance</h2><span class="muted" id="chartCaption">Waiting for simulation</span></div><div class="chart-wrap"><canvas id="chart" aria-label="Simulated portfolio value chart"></canvas></div></section>
- <aside class="card"><div class="section-head"><h2>Strategy settings</h2><span class="muted">MA crossover</span></div>
+ <aside class="card" id="strategySection"><div class="section-head"><h2>Strategy settings</h2><span class="muted">MA crossover</span></div>
   <div class="controls">
    <div class="field"><label for="cash">Starting virtual cash ($)</label><input id="cash" type="number" min="100" max="10000000" step="100" value="10000"></div>
    <div class="field"><label for="fee">Fee per transaction (%)</label><input id="fee" type="number" min="0" max="5" step=".01" value=".10"></div>
@@ -130,11 +188,22 @@ td{font-variant-numeric:tabular-nums}
   <div class="side-note"><strong>How it works</strong><br>Buy after the fast average crosses above the slow average; sell after it crosses below. Orders are simulated at the next row's close. Each entry is capped at 25% of virtual equity.</div>
  </aside>
 </div>
-<section class="card table-card"><div class="section-head"><h2>Simulation trade log</h2><span class="muted" id="tradeCount">No trades yet</span></div><div class="table-scroll"><table><thead><tr><th>DATE</th><th>TYPE</th><th>PRICE</th><th>QUANTITY</th><th>SIMULATED FEE</th></tr></thead><tbody id="trades"><tr><td colspan="5" class="empty">Run the simulation to view its trade log.</td></tr></tbody></table></div></section>
+<section class="card table-card" id="tradeHistory"><div class="section-head"><h2>Simulation trade log</h2><span class="muted" id="tradeCount">No trades yet</span></div><div class="table-scroll"><table><thead><tr><th>DATE</th><th>TYPE</th><th>PRICE</th><th>QUANTITY</th><th>SIMULATED FEE</th></tr></thead><tbody id="trades"><tr><td colspan="5" class="empty">Run the simulation to view its trade log.</td></tr></tbody></table></div></section>
 <div class="notice">Educational simulation only. Prices in the default dataset are synthetic, not live quotes. Backtests are hypothetical, omit real-world trading costs and risks, and do not predict future results. This website cannot place trades or manage money.</div>
 <footer class="footer"><span>© <span id="year"></span> EMZARO TRADER</span><span>Built for learning · Runs locally in your browser</span><a href="https://github.com/jamesbishopemmanuel-cloud/emzaro-trader" style="color:#8ebcff">View source on GitHub ↗</a></footer>
 </div>
 <script>
+
+// Chat-style navigation controls
+const drawer=$("chatDrawer"),backdrop=$("drawerBackdrop");
+function setDrawer(open){drawer.classList.toggle("open",open);backdrop.classList.toggle("open",open)}
+$("menuToggle").addEventListener("click",()=>setDrawer(true));
+$("closeDrawer").addEventListener("click",()=>setDrawer(false));
+backdrop.addEventListener("click",()=>setDrawer(false));
+drawer.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setDrawer(false)));
+$("newView").addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"});setDrawer(false)});
+$("moreToggle").addEventListener("click",()=>setDrawer(true));
+
 const sample = [
 ["2026-01-01",100],["2026-01-02",99],["2026-01-03",98],["2026-01-04",97],["2026-01-05",98],["2026-01-06",100],["2026-01-07",103],["2026-01-08",105],["2026-01-09",104],["2026-01-10",102],["2026-01-11",100],["2026-01-12",98],["2026-01-13",97],["2026-01-14",99],["2026-01-15",102],["2026-01-16",104],["2026-01-17",107],["2026-01-18",106],["2026-01-19",105],["2026-01-20",103],["2026-01-21",101],["2026-01-22",99],["2026-01-23",98],["2026-01-24",100],["2026-01-25",103],["2026-01-26",106],["2026-01-27",108],["2026-01-28",107],["2026-01-29",109],["2026-01-30",111]
 ];
