@@ -2,6 +2,7 @@
 """Fetch daily FX candles for the EMZARO Trader educational paper-trading dashboard."""
 import json
 import os
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -11,7 +12,7 @@ API_KEY = os.environ.get("TWELVE_DATA_API_KEY", "").strip()
 SYMBOLS = ["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/USD", "USD/CAD", "NZD/USD", "EUR/GBP"]
 OUT = Path("market-data.json")
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 
 def fetch(symbol):
@@ -63,8 +64,16 @@ def analyze_with_gemini(items):
                        "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}}).encode()
     url = "https://generativelanguage.googleapis.com/v1beta/models/" + GEMINI_MODEL + ":generateContent?key=" + urllib.parse.quote(GEMINI_KEY)
     request = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "User-Agent": "EMZARO-Trader/1.0"})
-    with urllib.request.urlopen(request, timeout=35) as response:
-        payload = json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(request, timeout=35) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        try:
+            error_payload = json.loads(exc.read().decode("utf-8"))
+            detail = error_payload.get("error", {}).get("message", "No provider detail returned.")
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            detail = "The provider returned a non-JSON error response."
+        raise RuntimeError(f"Gemini API HTTP {exc.code}: {detail}") from None
     raw = payload["candidates"][0]["content"]["parts"][0]["text"]
     signal = json.loads(raw)
     action = str(signal.get("action", "HOLD")).upper()
