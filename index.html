@@ -164,7 +164,7 @@ td{color:#dedede}
  <div class="section-head"><div><h2>EMZARO AI Assistant</h2><div class="muted">Ask for a market scan or an explanation</div></div><span class="market-status">Gemini · Read-only analysis</span></div>
  <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-bubble assistant"><strong>EMZARO AI</strong><p>Hi! Try <b>Scan Bitcoin</b> to check the latest available BTC/USD daily candles, RSI, SMA20 and Gemini's market commentary.</p></div></div>
  <form class="chat-compose" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Message EMZARO… Try: Scan Bitcoin" aria-label="Message EMZARO assistant"><button class="chat-send" id="chatSend" type="submit" aria-label="Send message">↑</button></form>
- <div class="chat-suggestions"><button type="button" data-prompt="Scan Bitcoin">Scan Bitcoin</button><button type="button" data-prompt="Explain Bitcoin RSI">Explain Bitcoin RSI</button><button type="button" data-prompt="What does SMA20 mean?">What is SMA20?</button></div>
+ <div class="chat-suggestions" id="chatSuggestions"><button type="button" data-prompt="Scan Bitcoin">Scan Bitcoin</button><button type="button" data-prompt="Explain Bitcoin RSI">Explain Bitcoin RSI</button><button type="button" data-prompt="What does SMA20 mean?">What is SMA20?</button></div>
  <p class="hint">Bitcoin scan uses the latest published daily snapshot. Data refreshes when the scheduled GitHub workflow succeeds; it is not a live tick feed. Analysis is educational and cannot execute trades.</p>
 </section>
 <div class="grid" id="overview">
