@@ -9,7 +9,7 @@ After GitHub Pages is enabled with **Settings → Pages → Build and deployment
 The website includes:
 - Forex market terminal with daily OHLC history for EUR/USD, GBP/USD, USD/JPY, USD/CHF, AUD/USD, USD/CAD, NZD/USD and EUR/GBP. GitHub Actions fetches a static snapshot every 30 minutes and on website updates.
 - Gemini AI analysis of the latest fetched candles, returning a constrained BUY/SELL/HOLD educational signal and a short explanation.
-- A browser-local virtual portfolio where you can manually apply a Gemini signal as a simulated trade; BUY uses up to 10% of virtual cash and SELL closes that symbol's virtual holding.
+- A browser-local virtual portfolio with an automatic Gemini paper-trading mode (toggle ON/OFF), plus manual simulated trades. Automatic mode processes each new snapshot once, requires at least 65% model confidence, uses up to 5% of available virtual cash per entry, and applies a simulated 2% stop-loss / 4% take-profit. BUY/SELL decisions are validated in the browser; no real order is possible.
 - Responsive dashboard with virtual portfolio, hypothetical return, drawdown, and transaction metrics.
 - FX technical study: daily closing-price chart, RSI(14), SMA(20/50), MACD(12,26,9), Bollinger Bands, daily percentage moves, a simple relative currency-strength estimate, and UTC session status.
 - Moving-average crossover simulation with adjustable fast/slow windows and simulated fees.
@@ -42,6 +42,6 @@ python paper_bot.py --data data/sample_prices.csv --cash 10000 --fast 3 --slow 6
 
 ## Safety and limitations
 
-**Paper trading only.** Gemini signals are experimental model output, may be incorrect, and are not financial advice. The website only records manual simulated trades in browser-local storage. This project does not connect to a broker or exchange and cannot place live orders, access wallets, deposit or withdraw funds, or manage real money. The built-in prices are synthetic sample data, not live quotes or trading signals. Results are hypothetical and do not predict future performance.
+**Paper trading only.** Gemini signals are experimental model output, may be incorrect, and are not financial advice. The website records simulated trades and the automatic paper portfolio in browser-local storage. Automatic decisions are processed only when this dashboard loads or refreshes a new published snapshot in that browser; it is not a continuously running cloud trading service, and another device/browser has a separate virtual account. This project does not connect to a broker or exchange and cannot place live orders, access wallets, deposit or withdraw funds, or manage real money. The built-in prices are synthetic sample data, not live quotes or trading signals. Results are hypothetical and do not predict future performance.
 
 The model omits spreads, slippage, taxes, liquidity constraints, outages, and other real-world execution effects. Use this project for software learning and financial education, not as investment advice.
