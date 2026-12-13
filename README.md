@@ -7,11 +7,12 @@ A responsive browser-based paper-trading simulator and a Python command-line bac
 After GitHub Pages is enabled with **Settings → Pages → Build and deployment → Source: GitHub Actions**, the workflow in `.github/workflows/pages.yml` publishes the root `index.html` whenever changes are pushed to `main`.
 
 The website includes:
+- Twelve Data market watch with recent daily OHLC rows for EUR/USD, BTC/USD and AAPL. GitHub Actions fetches a static snapshot every 30 minutes and on website updates.
 - Responsive dashboard with virtual portfolio, hypothetical return, drawdown, and transaction metrics.
 - Moving-average crossover simulation with adjustable fast/slow windows and simulated fees.
 - Synthetic sample prices and CSV import (`Date,Close` columns).
 - Performance chart and simulated trade log.
-- No server, external packages, or API keys required.
+- The browser does not receive the Twelve Data key. Add `TWELVE_DATA_API_KEY` under **Settings → Secrets and variables → Actions**. GitHub Actions uses it to generate `market-data.json`; the published site displays that snapshot. The schedule runs twice per hour, subject to Twelve Data plan limits.
 
 ## Run the Python simulator
 
