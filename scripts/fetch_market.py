@@ -98,6 +98,12 @@ def main():
                 result["errors"].append({"symbol": symbol, "message": str(exc)})
         if not result["items"]:
             result["message"] = "Twelve Data did not return market data. Check API key, plan limits and supported symbols."
+        else:
+            try:
+                result["ai_analysis"] = analyze_with_gemini(result["items"])
+            except Exception as exc:
+                result["ai_analysis"] = {"status": "error", "action": "HOLD", "symbol": "EUR/USD",
+                                         "confidence": 0, "reason": "Gemini analysis unavailable: " + str(exc)[:180]}
     OUT.write_text(json.dumps(result, indent=2), encoding="utf-8")
     print("Wrote market-data.json with", len(result["items"]), "successful symbols")
     if result["errors"]:
