@@ -10,6 +10,8 @@ from pathlib import Path
 API_KEY = os.environ.get("TWELVE_DATA_API_KEY", "").strip()
 SYMBOLS = ["EUR/USD", "BTC/USD", "AAPL"]
 OUT = Path("market-data.json")
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = "gemini-2.5-flash"
 
 
 def fetch(symbol):
@@ -35,6 +37,48 @@ def fetch(symbol):
             "close": item.get("close", ""),
         })
     return {"symbol": symbol, "values": values, "latest": values[0] if values else None}
+
+
+def analyze_with_gemini(items):
+    """Return a constrained educational signal for the paper-trading simulator."""
+    if not GEMINI_KEY:
+        return {"status": "unconfigured", "action": "HOLD", "symbol": "EUR/USD",
+                "confidence": 0, "reason": "Add GEMINI_API_KEY to GitHub Actions secrets."}
+    compact = []
+    for item in items:
+        if item.get("latest"):
+            compact.append({"symbol": item["symbol"], "latest_daily_candle": item["latest"],
+                            "recent_closes": [v["close"] for v in item["values"][:8]]})
+    prompt = (
+        "You are an educational market-analysis assistant for a PAPER-TRADING simulator. "
+        "Analyze only the supplied delayed/daily OHLC data. Do not claim certainty or predict profits. "
+        "Choose exactly one action BUY, SELL, or HOLD and one symbol from the supplied list. "
+        "Prefer HOLD when evidence is weak or data is insufficient. "
+        "Return ONLY valid JSON with keys action, symbol, confidence, reason. "
+        "confidence must be an integer 0-100; reason must be under 240 characters. "
+        "This output may only be used for virtual paper trades, never real orders.\nDATA: "
+        + json.dumps(compact)
+    )
+    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
+                       "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}}).encode()
+    url = "https://generativelanguage.googleapis.com/v1beta/models/" + GEMINI_MODEL + ":generateContent?key=" + urllib.parse.quote(GEMINI_KEY)
+    request = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "User-Agent": "EMZARO-Trader/1.0"})
+    with urllib.request.urlopen(request, timeout=35) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    raw = payload["candidates"][0]["content"]["parts"][0]["text"]
+    signal = json.loads(raw)
+    action = str(signal.get("action", "HOLD")).upper()
+    symbols = {item["symbol"] for item in items}
+    symbol = str(signal.get("symbol", "EUR/USD")).upper()
+    if action not in {"BUY", "SELL", "HOLD"} or symbol not in symbols:
+        raise ValueError("Gemini returned an invalid action or symbol.")
+    try:
+        confidence = max(0, min(100, int(signal.get("confidence", 0))))
+    except (TypeError, ValueError):
+        confidence = 0
+    reason = str(signal.get("reason", "No explanation supplied."))[:240]
+    return {"status": "ok", "action": action, "symbol": symbol,
+            "confidence": confidence, "reason": reason}
 
 
 def main():
