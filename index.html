@@ -16,7 +16,61 @@ button,input{font:inherit}.wrap{max-width:1180px;margin:auto;padding:26px 22px 5
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.field input{width:100%;background:#0a1220;border:1px solid #2b3b54;border-radius:9px;padding:10px;color:var(--text);outline:none}.field input:focus{border-color:var(--blue)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer}.primary{background:linear-gradient(100deg,#6caaff,#5ce1d2);color:#061321}.secondary{background:#1a2940;color:#dce9ff;border:1px solid #30435e}.btn:hover{filter:brightness(1.08)}.hint{font-size:11px;color:var(--muted);margin-top:12px}.upload{display:block;margin-top:15px;border:1px dashed #3b5273;border-radius:10px;padding:12px;color:#b8c9e1;font-size:12px;cursor:pointer}.upload input{display:none}
 .table-card{margin-top:15px}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid #202e43;font-size:12px}th{color:var(--muted);font-weight:600}td{color:#dbe6f6}.side-note{margin-top:14px;padding:13px;border-radius:11px;background:#101f31;border:1px solid #263a54;color:#aebed3;font-size:11px}.side-note strong{color:#dce9ff}.empty{text-align:center;color:var(--muted);padding:25px}.footer{margin-top:25px;border-top:1px solid var(--line);padding-top:17px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.notice{margin:16px 0 0;border:1px solid #67552c;background:#282315;color:#e8d49b;padding:11px 13px;border-radius:10px;font-size:11px}
 .market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.market-item{background:#0b1422;border:1px solid #26364c;border-radius:12px;padding:13px}.market-symbol{font-weight:800;font-size:13px}.market-price{font-size:20px;font-weight:800;margin:5px 0}.market-meta{font-size:10px;color:var(--muted)}.market-toolbar{display:flex;align-items:center;gap:10px}.market-table{margin-top:12px}.market-table table{min-width:460px}.market-status{font-size:11px;color:var(--muted)}
-.ai-panel{margin:0 0 15px;border-color:#34506f}.ai-signal{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.ai-action{font-size:21px;font-weight:900;letter-spacing:.04em}.ai-reason{color:#b8c9e1;font-size:12px;line-height:1.6}.ai-account{display:flex;gap:18px;flex-wrap:wrap;color:#c8d8ec;font-size:12px;margin-top:12px}\n@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.main{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.tag{white-space:normal}}
+.ai-panel{margin:0 0 15px;border-color:#34506f}.ai-signal{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.ai-action{font-size:21px;font-weight:900;letter-spacing:.04em}.ai-reason{color:#b8c9e1;font-size:12px;line-height:1.6}.ai-account{display:flex;gap:18px;flex-wrap:wrap;color:#c8d8ec;font-size:12px;margin-top:12px}\n
+/* EMZARO visual refresh: premium midnight / electric-blue glass */
+:root{--bg:#050914;--panel:rgba(12,20,38,.78);--panel2:rgba(16,29,53,.82);--line:rgba(112,158,226,.19);--muted:#91a6c7;--text:#f2f7ff;--blue:#69aaff;--cyan:#56e4ee;--green:#51e0b0;--red:#ff8296}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(ellipse at 12% 4%,rgba(26,93,183,.24),transparent 34%),radial-gradient(ellipse at 92% 18%,rgba(25,170,204,.13),transparent 30%),linear-gradient(145deg,#050914 0%,#081326 52%,#050a16 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(122,166,225,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(122,166,225,.08) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 75%);z-index:-1}
+.wrap{max-width:1320px;padding:28px 26px 56px}
+.top{padding:13px 17px;border:1px solid var(--line);border-radius:18px;background:rgba(7,15,30,.72);backdrop-filter:blur(18px);box-shadow:0 12px 36px rgba(0,0,0,.22);margin-bottom:36px}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#3d8bff,#56e4ee);box-shadow:0 0 28px rgba(73,155,255,.36);font-size:21px}
+.brand{letter-spacing:.12em;font-size:13px}
+.brand small{margin-top:3px;color:#83a7d5}
+.status{border-color:rgba(81,224,176,.3);background:rgba(18,72,59,.38);box-shadow:inset 0 0 18px rgba(81,224,176,.06)}
+.hero{padding:8px 2px 23px;margin-bottom:12px}
+.eyebrow{letter-spacing:.24em;color:#68dbe9}
+.hero h1{font-size:clamp(34px,5.5vw,54px);letter-spacing:-.055em;max-width:760px;background:linear-gradient(100deg,#fff 15%,#b8d8ff 60%,#67e5ed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:14px;line-height:1.8;max-width:650px}
+.tag{border-color:rgba(105,170,255,.3);background:rgba(35,78,132,.17);color:#b9d6ff;border-radius:999px;padding:9px 14px}
+.grid{gap:15px;margin:22px 0 18px}
+.card{background:linear-gradient(145deg,rgba(17,31,55,.78),rgba(8,16,32,.82));border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);transition:border-color .2s ease,transform .2s ease}
+.grid>.card{position:relative;overflow:hidden}
+.grid>.card:after{content:"";position:absolute;width:100px;height:100px;right:-45px;top:-48px;border-radius:50%;background:rgba(75,151,255,.13);filter:blur(5px)}
+.grid>.card:hover,.card:hover{border-color:rgba(105,170,255,.35)}
+.metric-label{letter-spacing:.04em;text-transform:uppercase;font-size:10px;font-weight:800}
+.metric{font-size:clamp(25px,3vw,33px);letter-spacing:-.055em}
+.metric-sub{font-size:11px}
+.main{gap:16px}
+.section-head{margin-bottom:18px}
+.section-head h2,.card h2{font-size:14px;letter-spacing:.015em}
+.chart-wrap{height:300px}
+.controls{gap:14px}
+.field input{background:rgba(4,11,23,.7);border-color:rgba(122,163,220,.2);border-radius:11px;padding:12px}
+.field input:focus{border-color:#69aaff;box-shadow:0 0 0 3px rgba(105,170,255,.1)}
+.btn{border-radius:11px;padding:11px 16px;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.12)}
+.primary{background:linear-gradient(110deg,#4e94ff,#52dce8);box-shadow:0 7px 22px rgba(63,147,255,.18)}
+.secondary{background:rgba(29,49,78,.65);border-color:rgba(116,160,222,.22)}
+.upload{background:rgba(7,16,31,.48);border-color:rgba(105,170,255,.32);border-radius:12px}
+.market-grid{gap:12px}
+.market-item{background:linear-gradient(145deg,rgba(5,15,30,.88),rgba(12,28,50,.75));border:1px solid rgba(105,170,255,.17);border-radius:15px;padding:16px}
+.market-symbol{color:#c9e0ff;letter-spacing:.04em}
+.market-price{font-size:23px;letter-spacing:-.04em}
+.ai-panel{border-color:rgba(81,203,235,.32);background:linear-gradient(135deg,rgba(13,35,61,.9),rgba(8,17,34,.9));box-shadow:0 16px 45px rgba(15,100,170,.09),inset 0 1px 0 rgba(255,255,255,.05)}
+.ai-action{font-size:25px;color:#8bdcff}
+.ai-reason{max-width:850px;font-size:13px}
+.ai-account{padding:13px 15px;border:1px solid rgba(105,170,255,.16);border-radius:12px;background:rgba(3,12,25,.35)}
+.side-note{background:rgba(16,36,61,.62);border-color:rgba(105,170,255,.18);border-radius:13px;line-height:1.7}
+.table-card{margin-top:16px}
+th{font-size:10px;letter-spacing:.08em}
+td{font-variant-numeric:tabular-nums}
+.notice{border-color:rgba(213,170,83,.32);background:rgba(65,48,16,.32);line-height:1.7}
+.footer{padding-top:20px}
+@media(max-width:850px){.wrap{padding:18px 16px 40px}.top{margin-bottom:26px}.chart-wrap{height:260px}}
+@media(max-width:480px){.wrap{padding:13px 11px 30px}.top{padding:11px 12px;border-radius:15px;margin-bottom:25px}.logo{width:40px;height:40px}.brand{font-size:11px}.hero h1{font-size:34px}.grid{gap:9px}.card{border-radius:16px;padding:14px}.metric{font-size:22px}.market-grid{grid-template-columns:1fr 1fr}.market-price{font-size:19px}.chart-wrap{height:225px}.ai-action{font-size:22px}.section-head{align-items:flex-start;flex-wrap:wrap}}
+
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.main{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.tag{white-space:normal}}
 @media(max-width:480px){.wrap{padding:18px 14px 35px}.grid{gap:9px}.card{padding:14px}.metric{font-size:23px}.controls{grid-template-columns:1fr 1fr}.status{font-size:10px}.chart-wrap{height:220px}}
 </style>
 </head>
